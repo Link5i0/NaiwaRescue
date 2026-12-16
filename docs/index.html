@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>奶蛙救援 Naiwa Rescue · 32 关在线试玩</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #14100d;
+      color: #e8ddd3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .stage-wrap {
+      position: relative;
+      width: min(96vw, calc(100dvh - 64px), 820px);
+      height: min(96vw, calc(100dvh - 64px), 820px);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+      background: #231a15;
+    }
+    #unity-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #231a15;
+      touch-action: none;
+    }
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, #2d2019 0%, #17110e 100%);
+      transition: opacity 0.25s ease;
+      z-index: 10;
+    }
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #f3e4d4;
+    }
+    .bar-bg {
+      width: 220px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    #bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #d89b6a, #f2c088);
+      transition: width 0.12s linear;
+    }
+    #loading-text {
+      font-size: 13px;
+      color: #b7a393;
+      font-variant-numeric: tabular-nums;
+    }
+    .footer {
+      font-size: 12px;
+      color: #9e8c7e;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 12px;
+      text-align: center;
+    }
+    .footer a {
+      color: #d8a77b;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="unity-canvas" width="800" height="800" tabindex="-1"></canvas>
+    <div id="loading-overlay">
+      <div class="title">奶蛙救援 · 32 关</div>
+      <div class="bar-bg"><div id="bar-fill"></div></div>
+      <div id="loading-text">正在加载 0%</div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>拖转圆环 · 点击/拖拽互动 · 右键/长按菜单 · &lt; &gt; 切关 · R 重开</span>
+    <a href="https://github.com/Link5i0/NaiwaRescue" target="_blank" rel="noopener">GitHub 源码 / Win64 下载</a>
+  </div>
+  <script src="Build/WebGL_Build.loader.js"></script>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const overlay = document.querySelector("#loading-overlay");
+    const barFill = document.querySelector("#bar-fill");
+    const loadingText = document.querySelector("#loading-text");
+
+    canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    createUnityInstance(canvas, {
+      arguments: [],
+      dataUrl: "Build/WebGL_Build.data.unityweb",
+      frameworkUrl: "Build/WebGL_Build.framework.js.unityweb",
+      codeUrl: "Build/WebGL_Build.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "MJLab",
+      productName: "Naiwa Rescue",
+      productVersion: "1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    }, (progress) => {
+      const pct = Math.round(progress * 100);
+      barFill.style.width = pct + "%";
+      loadingText.textContent = pct >= 90 ? "正在初始化引擎..." : ("正在加载 " + pct + "%");
+    }).then(() => {
+      overlay.classList.add("hidden");
+      setTimeout(() => overlay.remove(), 300);
+    }).catch((message) => {
+      loadingText.textContent = "加载失败：" + message;
+    });
+  </script>
+</body>
+</html>

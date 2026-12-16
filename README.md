@@ -7,7 +7,13 @@
 
 ---
 
-## 🎮 立即免费下载试玩（Windows 64位）
+## 🌐 网页版一键在线试玩（免下载）
+
+👉 **[点击直接开玩：https://link5i0.github.io/NaiwaRescue/](https://link5i0.github.io/NaiwaRescue/)**（PC / 手机浏览器直接打开，约 17 MB 加载即玩）
+
+---
+
+## 🎮 Windows 64 位本地版下载
 
 1. 点击下方链接直接下载完整压缩包（约 62 MB，免安装解压即玩）：  
    👉 **[点击下载：NaiwaRescue_32Levels_Win64.zip](release/NaiwaRescue_32Levels_Win64.zip)**（进入页面后点击右侧 **Download raw file**）
